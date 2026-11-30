@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acentuación: la fuerza de la palabra - Expo Técnica 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --tinta: #1d2433;
+  --azul: #12355b;
+  --papel: #ffffff;
+  --fondo-suave: #eef3f8;
+  --resaltador: #ffe066;
+  --ok-texto: #17572f;
+  --ok-fondo: #e3f3e8;
+  --mal-texto: #8a1c1c;
+  --mal-fondo: #fbe9e9;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--tinta);
+  background: var(--papel);
+}
+
+.contenedor { max-width: 800px; margin: 0 auto; padding: 0 16px; }
+
+header { background: var(--azul); color: #ffffff; padding: 28px 0 20px; }
+.escuela { margin: 0 0 8px; font-size: 15px; }
+h1 { margin: 0 0 12px; font-size: 2.1rem; line-height: 1.2; }
+.integrantes { margin: 0 0 18px; font-size: 16px; }
+
+/* El resaltador: lo único "llamativo" de la página */
+mark {
+  background: var(--resaltador);
+  color: var(--tinta);
+  padding: 0 4px;
+  border-radius: 3px;
+}
+
+nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+nav a { color: #ffffff; font-weight: 700; }
+
+a { color: var(--azul); }
+header a:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--resaltador);
+  outline-offset: 2px;
+}
+
+section { margin: 40px 0; scroll-margin-top: 12px; }
+h2 { color: var(--azul); font-size: 1.5rem; margin: 0 0 12px; }
+
+.tabla-scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 520px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #c9d4e0; vertical-align: top; }
+th { background: var(--fondo-suave); color: var(--azul); }
+td b { color: var(--azul); text-decoration: underline; text-decoration-color: var(--resaltador); text-decoration-thickness: 4px; }
+
+.reglas li { margin-bottom: 10px; }
+.aparte { background: var(--fondo-suave); padding: 12px 16px; border-left: 5px solid var(--azul); }
+
+/* Quiz */
+.quiz { background: var(--fondo-suave); padding: 20px; border-radius: 8px; }
+.quiz .progreso { margin: 0 0 8px; font-size: 15px; }
+.quiz h3 { margin: 0 0 14px; font-size: 1.2rem; }
+.opciones { display: grid; gap: 10px; }
+.opcion {
+  font: inherit;
+  text-align: left;
+  padding: 12px 16px;
+  background: #ffffff;
+  color: var(--tinta);
+  border: 2px solid var(--azul);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.opcion:hover:not(:disabled) { background: var(--resaltador); }
+.opcion:disabled { cursor: default; }
+.opcion.correcta { background: var(--ok-fondo); border-color: var(--ok-texto); color: var(--ok-texto); font-weight: 700; }
+.opcion.incorrecta { background: var(--mal-fondo); border-color: var(--mal-texto); color: var(--mal-texto); }
+
+.explicacion { margin-top: 14px; padding: 12px 14px; background: #ffffff; border-radius: 6px; }
+
+.boton {
+  font: inherit;
+  font-weight: 700;
+  margin-top: 14px;
+  padding: 10px 22px;
+  background: var(--azul);
+  color: #ffffff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.boton:hover { background: #0b2540; }
+
+.resultado-final .puntaje { font-size: 2rem; font-weight: 700; color: var(--azul); margin: 0; }
+
+footer { background: var(--fondo-suave); padding: 16px 0; font-size: 15px; }
+footer p { margin: 0; }
+
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  h1 { font-size: 1.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+</style>
+</head>
+<body>
+  <header>
+    <div class="contenedor">
+      <p class="escuela">Escuela Industrial N°10 "Ing. Jorge Newbery" · Expo Técnica 2026</p>
+      <h1>Acentuación: dónde cae la <mark>fuerza</mark> de la palabra</h1>
+      <p class="integrantes">Integrantes: Agustín Pereyra · Materia: Lengua</p>
+      <nav aria-label="Menú principal">
+        <a href="#intro">Introducción</a>
+        <a href="#tipos">Los 4 tipos</a>
+        <a href="#reglas">Cuándo lleva tilde</a>
+        <a href="#interactivo">Probalo</a>
+        <a href="#fuentes">Fuentes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section id="intro">
+      <h2>Introducción</h2>
+      <p>En toda palabra hay una sílaba que se pronuncia con más fuerza que las demás. Se llama <strong>sílaba tónica</strong>. Por ejemplo, en <em>ca-mi-<b>no</b></em> suena más fuerte «no», y en <em>te-<b>lé</b>-fo-no</em> suena más fuerte «lé».</p>
+      <p>Saber cuál es la sílaba tónica nos ayuda a decidir si una palabra lleva <strong>tilde</strong> (el acento escrito: á, é, í, ó, ú). Escribir bien las tildes hace que nos entiendan mejor: no es lo mismo <em>práctica</em>, <em>practica</em> y <em>practicá</em>.</p>
+    </section>
+
+    <section id="tipos">
+      <h2>Los 4 tipos de palabras según su sílaba tónica</h2>
+      <p>Para clasificar una palabra, primero la separamos en sílabas y contamos desde el final.</p>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Tipo</th><th>¿Dónde está la sílaba tónica?</th><th>Ejemplos</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Aguda</td><td>En la última sílaba</td><td>can-<b>ción</b>, so-<b>fá</b>, re-<b>loj</b></td></tr>
+            <tr><td>Grave (o llana)</td><td>En la penúltima sílaba</td><td><b>me</b>-sa, <b>ár</b>-bol, <b>lá</b>-piz</td></tr>
+            <tr><td>Esdrújula</td><td>En la antepenúltima sílaba</td><td>te-<b>lé</b>-fo-no, mur-<b>cié</b>-la-go</td></tr>
+            <tr><td>Sobresdrújula</td><td>Antes de la antepenúltima</td><td>cuén-ta-me-lo, <b>dí</b>-ga-se-lo</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reglas">
+      <h2>¿Cuándo lleva tilde?</h2>
+      <ul class="reglas">
+        <li><strong>Agudas:</strong> llevan tilde si terminan en <mark>n</mark>, <mark>s</mark> o <mark>vocal</mark>. Ejemplos: canción, sofá, compás. Sin tilde: reloj, hotel.</li>
+        <li><strong>Graves:</strong> llevan tilde si <u>no</u> terminan en n, s o vocal. Ejemplos: árbol, lápiz, cárcel. Sin tilde: mesa, examen, casas.</li>
+        <li><strong>Esdrújulas:</strong> <mark>siempre</mark> llevan tilde. Ejemplos: teléfono, murciélago, máquina.</li>
+        <li><strong>Sobresdrújulas:</strong> <mark>siempre</mark> llevan tilde. Ejemplos: cuéntamelo, dígaselo.</li>
+      </ul>
+      <p class="aparte"><strong>Un caso especial:</strong> hay palabras iguales que se diferencian solo por la tilde, como <em>el</em> (artículo) y <em>él</em> (pronombre): «<em>Él</em> dijo que <em>el</em> libro es mío».</p>
+    </section>
+
+    <section id="interactivo">
+      <h2>Probalo: quiz de acentuación</h2>
+      <p>Respondé las preguntas y fijate cuántas acertás. Si te equivocás, te explica por qué.</p>
+      <div id="quiz" class="quiz" aria-live="polite"></div>
+    </section>
+
+    <section id="fuentes">
+      <h2>Fuentes</h2>
+      <ul>
+        <li>Real Academia Española (RAE), Diccionario de la lengua española y Ortografía de la lengua española - <a href="https://www.rae.es" target="_blank" rel="noopener">https://www.rae.es</a></li>
+        <li>Fundación del Español Urgente (Fundéu RAE) - <a href="https://www.fundeu.es" target="_blank" rel="noopener">https://www.fundeu.es</a></li>
+        <li>Instituto Cervantes, Centro Virtual Cervantes - <a href="https://cvc.cervantes.es" target="_blank" rel="noopener">https://cvc.cervantes.es</a></li>
+        <li>Tipografía: Atkinson Hyperlegible, Google Fonts - <a href="https://fonts.google.com" target="_blank" rel="noopener">https://fonts.google.com</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <p>Proyecto de la Expo Técnica 2026 · Hecho con HTML, CSS y JavaScript, con ayuda de Claude.</p>
+    </div>
+  </footer>
+
+  <script>
+// Preguntas del quiz: cada una tiene el texto, las opciones,
+// el número de la opción correcta (empieza en 0) y una explicación.
+const preguntas = [
+  {
+    texto: "¿Qué tipo de palabra es «teléfono»?",
+    opciones: ["Aguda", "Grave", "Esdrújula", "Sobresdrújula"],
+    correcta: 2,
+    explicacion: "Se pronuncia te-LÉ-fo-no: la sílaba tónica es la antepenúltima. Es esdrújula y por eso lleva tilde."
+  },
+  {
+    texto: "¿Por qué «canción» lleva tilde?",
+    opciones: [
+      "Porque es aguda y termina en n",
+      "Porque es grave y termina en n",
+      "Porque es esdrújula",
+      "Porque todas las palabras con «ci» llevan tilde"
+    ],
+    correcta: 0,
+    explicacion: "Es aguda (can-CIÓN) y las agudas llevan tilde cuando terminan en n, s o vocal."
+  },
+  {
+    texto: "¿Por qué «árbol» lleva tilde?",
+    opciones: [
+      "Porque es aguda",
+      "Porque es grave y no termina en n, s ni vocal",
+      "Porque es esdrújula",
+      "No debería llevar tilde"
+    ],
+    correcta: 1,
+    explicacion: "Es grave (ÁR-bol) y termina en l. Las graves llevan tilde cuando NO terminan en n, s o vocal."
+  },
+  {
+    texto: "¿Cuál de estas palabras está bien escrita?",
+    opciones: ["lapiz", "lápiz", "lapís", "làpiz"],
+    correcta: 1,
+    explicacion: "«Lápiz» es grave (LÁ-piz) y termina en z, entonces lleva tilde."
+  },
+  {
+    texto: "¿Qué tipo de palabra es «cuéntamelo»?",
+    opciones: ["Aguda", "Grave", "Esdrújula", "Sobresdrújula"],
+    correcta: 3,
+    explicacion: "La sílaba tónica es «cuén», que está antes de la antepenúltima (cuén-ta-me-lo). Las sobresdrújulas siempre llevan tilde."
+  },
+  {
+    texto: "¿Por qué «reloj» NO lleva tilde?",
+    opciones: [
+      "Porque es grave",
+      "Porque es esdrújula",
+      "Porque es aguda y termina en j (no en n, s ni vocal)",
+      "Porque tiene una sola sílaba"
+    ],
+    correcta: 2,
+    explicacion: "Es aguda (re-LOJ), pero termina en j. Las agudas solo llevan tilde si terminan en n, s o vocal."
+  },
+  {
+    texto: "¿Cuál de estas palabras es esdrújula?",
+    opciones: ["murciélago", "cárcel", "camión", "azúcar"],
+    correcta: 0,
+    explicacion: "«Murciélago» se pronuncia mur-CIÉ-la-go: la tónica es la antepenúltima. «Cárcel» y «azúcar» son graves, y «camión» es aguda."
+  },
+  {
+    texto: "¿Cuál es la oración bien escrita?",
+    opciones: [
+      "El dijo que él libro es mío.",
+      "Él dijo que el libro es mío.",
+      "Él dijo que él libro es mío.",
+      "El dijo que el libro es mío."
+    ],
+    correcta: 1,
+    explicacion: "«Él» con tilde es el pronombre (la persona que habla). «El» sin tilde es el artículo que acompaña a «libro»."
+  }
+];
+
+const contenedor = document.getElementById("quiz");
+let actual = 0;
+let puntos = 0;
+
+function mostrarPregunta() {
+  const p = preguntas[actual];
+  contenedor.innerHTML = "";
+
+  const progreso = document.createElement("p");
+  progreso.className = "progreso";
+  progreso.textContent = "Pregunta " + (actual + 1) + " de " + preguntas.length;
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = p.texto;
+
+  const lista = document.createElement("div");
+  lista.className = "opciones";
+
+  p.opciones.forEach(function (texto, i) {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "opcion";
+    boton.textContent = texto;
+    boton.addEventListener("click", function () {
+      responder(i, lista, p);
+    });
+    lista.appendChild(boton);
+  });
+
+  contenedor.append(progreso, titulo, lista);
+}
+
+function responder(elegida, lista, p) {
+  const botones = lista.querySelectorAll("button");
+  botones.forEach(function (b) { b.disabled = true; });
+  botones[p.correcta].classList.add("correcta");
+
+  const mensaje = document.createElement("div");
+  mensaje.className = "explicacion";
+
+  if (elegida === p.correcta) {
+    puntos++;
+    mensaje.textContent = "¡Correcto! " + p.explicacion;
+  } else {
+    botones[elegida].classList.add("incorrecta");
+    mensaje.textContent = "No es esa. " + p.explicacion;
+  }
+
+  const siguiente = document.createElement("button");
+  siguiente.type = "button";
+  siguiente.className = "boton";
+  siguiente.textContent = actual === preguntas.length - 1 ? "Ver mi resultado" : "Siguiente pregunta";
+  siguiente.addEventListener("click", function () {
+    actual++;
+    if (actual < preguntas.length) {
+      mostrarPregunta();
+    } else {
+      mostrarResultado();
+    }
+  });
+
+  contenedor.append(mensaje, siguiente);
+  siguiente.focus();
+}
+
+function mostrarResultado() {
+  contenedor.innerHTML = "";
+  const caja = document.createElement("div");
+  caja.className = "resultado-final";
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = "Tu resultado";
+
+  const puntaje = document.createElement("p");
+  puntaje.className = "puntaje";
+  puntaje.textContent = puntos + " de " + preguntas.length;
+
+  const comentario = document.createElement("p");
+  if (puntos === preguntas.length) {
+    comentario.textContent = "¡Perfecto! Dominás la acentuación.";
+  } else if (puntos >= preguntas.length / 2) {
+    comentario.textContent = "¡Muy bien! Repasá las reglas y probá de nuevo para llegar al máximo.";
+  } else {
+    comentario.textContent = "Repasá la sección «Cuándo lleva tilde» y volvé a intentarlo. Equivocarse es parte de aprender.";
+  }
+
+  const otra = document.createElement("button");
+  otra.type = "button";
+  otra.className = "boton";
+  otra.textContent = "Intentar de nuevo";
+  otra.addEventListener("click", function () {
+    actual = 0;
+    puntos = 0;
+    mostrarPregunta();
+  });
+
+  caja.append(titulo, puntaje, comentario, otra);
+  contenedor.appendChild(caja);
+}
+
+mostrarPregunta();
+
+</script>
+</body>
+</html>
